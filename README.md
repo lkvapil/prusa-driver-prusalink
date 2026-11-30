@@ -143,3 +143,7 @@ the API file does not describe.
 
 Version 0.1.0, experimental. It is built against the sdk directory of a
 prusa-connect checkout, because the sdk module has no published version yet.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

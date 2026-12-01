@@ -16,15 +16,25 @@ PrusaLink's part, so the driver is the same for each of them.
 
 **Status: tested only against a fake PrusaLink, not yet on a real printer.**
 
-**A bridge until PrusaLink speaks the WebSocket protocol.** Prusa works on a
-`websockets` branch of PrusaLink. It will let these printers join Prusa Connect
-the way an MK4S does, with no driver
-([prusa3d/prusa-connect#9](https://github.com/prusa3d/prusa-connect/issues/9)).
-It is not released yet. This driver works with the released PrusaLink 0.8.1.
-Once the WebSocket update ships, use that instead.
-The fake follows the published PrusaLink API, and the driver passes the sdk's
+> **There is now a way without this driver. Try that first.**
+>
+> On 30 November 2026 an MK3S+ with a Raspberry Pi Zero 2 W joined Prusa Connect
+> 0.1.0-beta.2 over WebSocket, the way an MK4S does, with the server unchanged.
+> On the Raspberry Pi it needs two unreleased branches by Prusa:
+>
+> - PrusaLink, branch `websockets` (1.0.0.dev0)
+> - Prusa Connect SDK, branch `feat/ws-connect-local`. With `master` the printer
+>   connects, but a file upload is refused.
+>
+> Seen working: state, temperatures, the file list of the SD card and a file
+> upload. Printing was not tried yet. The server has no profile for the MK3S, so
+> it shows the model as `1.3.1`. The printer firmware has to be 3.14.0 or newer.
+> See also [prusa3d/prusa-connect#9](https://github.com/prusa3d/prusa-connect/issues/9).
+
+**This driver stays as a fallback** for PrusaLink 0.8.1, the released version.
+It is not developed further once the WebSocket update ships. The fake PrusaLink
+in this repository follows the published API, and the driver passes the sdk's
 conformance suite and a run in a real Prusa Connect server against that fake.
-A test on a real MK3S with a Raspberry Pi comes next.
 
 These printers have a RAMBo board, which cannot speak to Prusa Connect. A
 Raspberry Pi Zero 2 W on the GPIO header of the Einsy RAMBo runs
